@@ -1,0 +1,70 @@
+DRAGON AI - WEB EDITION  (Low RAM · No install · No background processes)
+Created by K. Rupesh Balaji · 24 October 2026
+
+========================================================================
+HOW TO OPEN
+========================================================================
+Double-click "OPEN DRAGON AI.bat" (Windows), or simply double-click
+"index.html" — Dragon AI opens straight in your browser (Chrome / Edge /
+Brave / Firefox). No Electron, no PowerShell, no hidden floating-ball
+process, no installer.
+
+For the best experience use Chrome or Edge (needed for voice input and
+browser notifications). Everything is stored in that browser only.
+
+========================================================================
+QUICK START
+========================================================================
+1. Offline features work immediately: Maths Solver (Offline), timers,
+   stopwatch, timetable, reminders, notes, study notes, 3D molecules,
+   GIF maker, themes, App Lock, chat history.
+2. To chat with AI: go to Settings > AI connection, paste an API key
+   (Google Gemini / OpenRouter / Groq / Anthropic / etc.), press Save.
+   Free Pollinations image generation works without any key.
+3. Press Ctrl / Cmd + K to jump to any page, or Ctrl+Shift+D for the
+   Dragon Ball Quick Chat drawer (with the original faceted dragon-ball
+   icon). The 🔵 Mini button opens the small Dragon Mini chat window.
+4. Settings > Performance & Storage: trim old chats/images or back up
+   and restore all your Dragon data as one JSON file.
+5. The entry video plays first, then App Lock asks for a password
+   (default: dragon). Change it or switch it off in Settings > App Lock;
+   the entry video can be toggled in Settings (intro video switch).
+6. Some AI services block direct browser calls (CORS). If a provider
+   fails with "Could not reach the provider", use Google Gemini or
+   OpenRouter, which work directly from the browser.
+
+========================================================================
+WHAT WAS FIXED / IMPROVED (vs the Electron and PowerShell ZIPs)
+========================================================================
+RAM & CPU:
+  * Removed Electron entirely (no main process, 4 Chromium windows,
+    webRequest CORS interceptor, or background throttling overrides).
+    Typically ~150-350 MB less RAM and far less idle CPU.
+  * Removed the hidden PowerShell/VBS floating ball (also avoids
+    antivirus false positives). Replaced with an in-browser Dragon Ball
+    Quick Chat drawer + Dragon Mini chat window (Ctrl+Shift+D / 🔵 Mini).
+  * Restored the original faceted dragon-ball icon (favicon, app logo,
+    splash and Quick Chat ball) with the accent colour picker working.
+    Removed only the unused 806 KB animated sprite sheet.
+  * Your entry video plays full-screen BEFORE the App Lock password on
+    every launch (skip with Skip / click / Esc). 3D library (Three.js)
+    and KaTeX load on demand, never on startup.
+  * Timers/stopwatch/3D/chat-widget loops now pause when the tab is
+    hidden and redraw only when values change (was 20-60 fps constantly).
+  * Object URLs are revoked after use; chat history, learning data and
+    image galleries have strict storage caps to stop RAM/storage growth.
+
+FEATURES KEPT & POLISHED:
+  * All newest features from the Electron app: cross-checked Dragon
+    learning, Word newline fix, 6-source molecule lookup, Excel styles
+    fix, App Lock, inline chat widgets, offline maths, docs, GIF maker,
+    3D Studio with exports, image generation, web search and themes.
+  * Cleaner home overview with quick-start hint, command palette,
+    Quick Chat, storage meter, backup/restore, and lighter startup splash.
+
+========================================================================
+PRIVACY
+========================================================================
+Your API keys and notes stay in this browser's localStorage. AI requests
+go directly from your browser to the provider you choose. Use "Back up my
+data" before clearing browser data or switching browsers.

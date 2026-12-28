@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b18">
+<meta name="description" content="Dragon AI — your personal AI assistant that runs right in the browser. Low RAM, no installs, no background services.">
+<title>Dragon AI</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="lock.js"></script>
+<script defer src="ball-assets.js"></script>
+<script defer src="theme.js"></script>
+<script defer src="intro.js"></script>
+</head>
+<body>
+
+<div id="splash"><img src="dragon.jpg" alt=""><h1>DRAGON AI</h1><p>Learn · Solve · Organize · Create</p></div>
+
+<div class="shell">
+<aside>
+  <div class="brand"><img src="dragon.jpg" alt="Dragon AI"><div><b>Dragon AI</b><small>Personal Intelligence</small></div></div>
+  <div class="nav-label"><span>Workspace</span></div>
+  <nav id="nav">
+    <button class="active" data-page="home"><i>⌂</i><span>Home</span></button>
+    <button data-page="chat"><i>◈</i><span>Dragon Chat</span></button>
+    <button data-page="solver"><i>∑</i><span>Math Solver</span></button>
+    <button data-page="mathoffline"><i>🧮</i><span>Maths (Offline)</span></button>
+    <button data-page="study"><i>📚</i><span>Study Mode</span></button>
+    <button data-page="image"><i>📷</i><span>Image Solver</span></button>
+    <div class="nav-label"><span>Create</span></div>
+    <button data-page="imagegen"><i>🎨</i><span>Create Image</span></button>
+    <button data-page="gifmaker"><i>🎞</i><span>GIF Maker</span></button>
+    <button data-page="docs"><i>📄</i><span>Documents</span></button>
+    <button data-page="viewer3d"><i>🧊</i><span>3D Viewer</span></button>
+    <button data-page="tablegen"><i>🗂</i><span>Create Table</span></button>
+    <div class="nav-label"><span>Organize</span></div>
+    <button data-page="timer"><i>⏱</i><span>Timer</span></button>
+    <button data-page="planner"><i>▦</i><span>Timetable</span></button>
+    <button data-page="reminders"><i>◷</i><span>Reminders</span></button>
+    <button data-page="notes"><i>📝</i><span>Notes</span></button>
+    <button data-page="studyNotes"><i>📖</i><span>Study Notes</span></button>
+    <div class="nav-label"><span>System</span></div>
+    <button data-page="settings"><i>⚙</i><span>Settings</span></button>
+  </nav>
+  <div class="side-foot"><div class="side-status"><span class="dot"></span><span id="backendStatus">Checking Dragon Core…</span></div></div>
+</aside>
+
+<main>
+<header class="top">
+  <div><h2 id="title">Home</h2><p id="subtitle">Your personal intelligence workspace.</p></div>
+  <div class="clock-wrap"><div class="clock" id="clock">--:--</div><small id="dateLabel">--</small></div>
+</header>
+
+<section id="home" class="page active">
+  <div class="home-hero">
+    <div class="hh-text">
+      <span class="eyebrow">🐉 YOUR PERSONAL INTELLIGENCE · IN THE BROWSER</span>
+      <h1 id="greet">Hello! 👋</h1>
+      <p>Ask questions, solve maths offline, study smarter, organize your day, and create documents, images and 3D models — with almost no background memory use.</p>
+      <div class="ask-box" id="homeAskBox"><input id="homeAsk" placeholder="Ask Dragon anything…  (e.g. Solve 2x + 7 = 19)" autocomplete="off"><button onclick="homeAsk()">Ask ✦</button></div>
+      <div class="suggest" id="chatSuggest">
+        <button onclick="chatSuggest('Solve 2x + 7 = 19 step by step')">🧮 Solve an equation</button>
+        <button onclick="chatSuggest('Explain photosynthesis like I am in class 10')">📚 Explain a topic</button>
+        <button onclick="chatSuggest('Make an Excel sheet of my marks with totals')">📗 Make an Excel file</button>
+        <button onclick="chatSuggest('Show benzene in 3D')">🧊 Show a 3D molecule</button>
+        <button onclick="chatSuggest('Set a 25 minute focus timer')">⏱ Start a timer</button>
+      </div>
+    </div>
+    <img src="dragon.jpg" class="hero-dragon" alt="Dragon Ball">
+  </div>
+
+  <div id="setupNote" class="setup-note" style="display:none">
+    <div><b>⚡ Quick start:</b> Open <b>Settings → AI connection</b>, paste your API key once and press Save. Everything else — offline maths, timers, notes, 3D, documents — works without a key.</div>
+    <button class="ghost" onclick="go('settings')">Open Settings →</button>
+  </div>
+
+  <div class="sec-head"><h3>Dragon Overview</h3><span id="dashCounts">Loading…</span></div>
+  <div class="dash-grid">
+    <div class="dash-card"><h4>📅 Today</h4><div id="dashSchedule"></div></div>
+    <div class="dash-card"><h4>⏰ Reminders</h4><div id="dashReminders"></div></div>
+    <div class="dash-card"><h4>📝 Notes</h4><div id="dashNotes"></div></div>
+    <div class="dash-card"><h4>📚 Study Notes</h4><div id="dashStudy"></div></div>
+  </div>
+
+  <div class="sec-head"><h3>Explore Dragon</h3><span>Tip: press Ctrl / Cmd + K to jump anywhere</span></div>
+  <div class="tiles">
+    <button class="tile" onclick="go('chat')"><i>💬</i><b>Dragon Chat</b><span>Ask anything, search the web, control your workspace.</span></button>
+    <button class="tile" onclick="go('mathoffline')"><i>🧮</i><b>Maths Solver (Offline)</b><span>Algebra, equations and stats — no internet, no key.</span></button>
+    <button class="tile" onclick="go('study')"><i>📚</i><b>Study Tutor</b><span>Explain, revise, quiz yourself.</span></button>
+    <button class="tile" onclick="go('image')"><i>📷</i><b>Image Solver</b><span>Upload a worksheet photo for step-by-step help.</span></button>
+    <button class="tile" onclick="go('imagegen')"><i>🎨</i><b>Create Image</b><span>Describe a picture and Dragon draws it.</span></button>
+    <button class="tile" onclick="go('gifmaker')"><i>🎞</i><b>GIF Maker</b><span>Animated birthday and festival wishes.</span></button>
+    <button class="tile" onclick="go('docs')"><i>📄</i><b>Documents</b><span>Real .docx, .pptx and .xlsx files.</span></button>
+    <button class="tile" onclick="go('viewer3d')"><i>🧊</i><b>3D Studio</b><span>Rotate molecules and 3D models.</span></button>
+    <button class="tile" onclick="go('tablegen')"><i>🗂</i><b>Create Table</b><span>Tables you can copy, CSV or Excel.</span></button>
+    <button class="tile" onclick="go('timer')"><i>⏱</i><b>Timer &amp; Stopwatch</b><span>Focus sessions and countdowns.</span></button>
+  </div>
+</section>
+
+<section id="chat" class="page"><div class="chatwrap" id="chatWrap">
+<div class="chatbox"><div class="toolbar"><div class="tb-left"><b>Dragon Chat</b><button class="mini ghost" onclick="toggleQuickChat()" title="Pop-out quick chat">⚡ Quick</button></div><label class="switch"><input id="webMode" type="checkbox"><span class="sw-track"></span><span class="sw-text">🌐 Web search</span></label><button class="ghost" onclick="newChat()">＋ New chat</button><button class="ghost" onclick="openHist()">🕘 History</button></div>
+<div id="messages" class="messages"></div>
+<div id="attachChip" class="attach-chip" style="display:none"></div>
+<div class="composer"><input type="file" id="chatFile" accept="image/*" style="display:none"><textarea id="chatInput" placeholder="Ask Dragon anything…  (try: /image a blue dragon in space)" rows="1"></textarea><button class="ghost" onclick="$('chatFile').click()" title="Attach an image">📎</button><button class="ghost" id="voiceBtn" onclick="startDragonVoice()" title="Voice command">🎙</button><button class="ghost" id="autoReadBtn" onclick="toggleAutoRead()" title="Read Dragon replies aloud">🔊</button><button class="send" onclick="sendChat()" title="Send">➤</button></div>
+<div class="disclaimer">Dragon can make mistakes, so please cross-check important information.</div></div>
+</div></section>
+
+<section id="solver" class="page"><div class="two"><div class="panel"><h3>Math Problem</h3><textarea id="mathInput" placeholder="Example: Solve 2x + 7 = 19"></textarea><button onclick="solveMath()">Solve with Dragon</button></div><div class="panel"><h3>Solution</h3><div id="mathOut" class="answer">Your step-by-step solution will appear here.</div></div></div></section>
+
+<section id="study" class="page"><div class="panel narrow"><h3>Study Tutor</h3><p>Choose a mode, then Dragon will teach you through the AI chat.</p><div class="chips"><button onclick="study('Explain this topic like I am a beginner: ')">Explain a topic</button><button onclick="study('Teach me this with examples: ')">Examples</button><button onclick="study('Quiz me on this topic, one question at a time: ')">Quiz me</button><button onclick="study('Help me revise this topic: ')">Revision</button></div><input id="studyTopic" placeholder="Topic (e.g. algebra, photosynthesis, history)"><button onclick="startStudy()">Start Study Session</button></div></section>
+
+<section id="image" class="page"><div class="panel narrow"><h3>Image / Worksheet Solver</h3><p>Upload a clear question photo. Dragon will inspect it and explain the solution.</p><input id="imageFile" type="file" accept="image/*"><textarea id="imagePrompt" placeholder="What should Dragon do? e.g. Solve every question and explain the steps."></textarea><button onclick="solveImage()">Analyze Image</button><div id="imagePreview"></div></div></section>
+
+<section id="planner" class="page"><div class="panel narrow"><div class="row"><div><h3>Timetable</h3><p>Saved locally in your browser.</p></div><button onclick="addClass()">+ Add</button></div><div id="schedule"></div></div></section>
+
+<section id="reminders" class="page"><div class="panel narrow"><div class="row"><div><h3>Reminders</h3><p>Browser reminders for your tasks.</p></div><button onclick="addReminder()">+ Add</button></div><div id="reminderList"></div></div></section>
+
+<section id="notes" class="page"><div class="panel narrow"><div class="row"><h3>Notes</h3><button onclick="saveNote()">Save Note</button></div><input id="noteTitle" placeholder="Note title"><textarea id="noteBody" placeholder="Write your note…"></textarea><div id="notesList"></div></div></section>
+
+<section id="studyNotes" class="page"><div class="panel narrow"><div class="row"><div><h3>Study Notes</h3><p>Saved by you or directly through Dragon Chat.</p></div><button onclick="go('chat');$('chatInput').value='Save my latest study note';$('chatInput').focus()">Ask Dragon</button></div><div id="studyNotesList"></div></div></section>
+
+<section id="timer" class="page"><div class="two"><div class="panel"><h3>⏱ Countdown Timer</h3><div id="tmBig" class="big-clock">00:00</div><div class="chips" id="tmPresets"></div><div class="v3d-inputs"><label>Minutes<input id="tmMin" type="number" min="0" max="1440" value="10"></label><label>Seconds<input id="tmSec" type="number" min="0" max="59" value="0"></label></div><input id="tmLabel" placeholder="Label (e.g. Maths revision)"><div class="actions"><button onclick="tmStart()">▶ Start timer</button><button class="ghost" onclick="tmClearDone()">Remove finished</button></div><div id="tmList"></div><p class="note">Tip: tell Dragon in chat, “set a 25 minute timer for physics”. Timers ring while Dragon AI is open in the browser.</p></div>
+<div class="panel"><h3>⏲ Stopwatch</h3><div id="swBig" class="big-clock">00:00.00</div><div class="actions"><button id="swBtn" onclick="swToggle()">▶ Start</button><button class="ghost" onclick="dragonStopwatch('lap')">Lap</button><button class="ghost" onclick="dragonStopwatch('reset')">Reset</button></div><div id="swLaps"></div></div></div></section>
+
+<section id="gifmaker" class="page"><div class="two"><div class="panel"><h3>🎞 GIF Maker</h3><p>Make animated greeting GIFs for birthdays, festivals, wishes and more.</p>
+<label>Occasion<select id="gfType"><option value="birthday">🎂 Birthday</option><option value="congrats">🏆 Congratulations</option><option value="goodmorning">☀️ Good morning</option><option value="goodnight">🌙 Good night</option><option value="thanks">🙏 Thank you</option><option value="diwali">🪔 Diwali</option><option value="pongal">🌾 Pongal</option><option value="newyear">🎆 New Year</option><option value="allthebest">💪 All the best</option><option value="custom">✨ Custom text</option></select></label>
+<label>Language<select id="gfLang"><option value="en">English</option><option value="ta">தமிழ் (Tamil)</option></select></label>
+<input id="gfName" placeholder="Name (optional), e.g. Priya"><input id="gfText" placeholder="Own title (optional - used instead of the default)"><textarea id="gfMsg" placeholder="Wish message (optional), e.g. May all your dreams come true!"></textarea>
+<div class="actions"><button onclick="gfMake()">🎞 Create GIF</button><button class="ghost" onclick="gfWish()">✨ Write the wish with AI</button></div><p id="gfMsgOut"></p></div>
+<div class="panel"><h3>Preview</h3><div id="gfPreview" class="gf-prev"><div class="empty">Your GIF appears here.</div></div></div></div></section>
+
+<section id="docs" class="page"><div class="two">
+<div class="panel"><h3>📊 Create PowerPoint</h3><p>Dragon writes the slides and builds a real .pptx file.</p><input id="dcPptTopic" placeholder="Topic, e.g. Photosynthesis for class 10"><div class="v3d-inputs"><label>Slides<select id="dcPptN"><option>5</option><option selected>8</option><option>10</option><option>12</option></select></label><label>Style<select id="dcPptStyle"><option value="dark">Dark (dragon)</option><option value="light">Light</option></select></label></div><button onclick="docCreatePpt()">📊 Create PPT</button><p id="dcPptMsg"></p>
+<hr><h3>📝 Create Word document</h3><input id="dcDocTopic" placeholder="e.g. Essay on Newton's laws of motion"><label>Type<select id="dcDocType"><option>Essay</option><option>Report</option><option>Study notes</option><option>Letter</option><option>Assignment</option></select></label><button onclick="docCreateWord()">📝 Create Word file</button><p id="dcDocMsg"></p>
+<hr><h3>📗 Create Excel sheet</h3><input id="dcXlTopic" placeholder="e.g. Marks tracker for 5 subjects with total and average"><button onclick="docCreateExcel()">📗 Create Excel file</button><p id="dcXlMsg"></p></div>
+<div class="panel"><h3>✏️ Edit a Word / PowerPoint file</h3><p>Choose a .docx or .pptx file, say what to change, and Dragon makes an edited copy. Your original file is not changed.</p><input id="dcFile" type="file" accept=".docx,.pptx"><textarea id="dcInstr" placeholder="e.g. Fix spelling and grammar / Translate to Tamil / Make it shorter / Add a conclusion"></textarea><button onclick="docEdit()">✏️ Edit with AI</button><p id="dcEditMsg"></p><p class="note">Keeps your fonts and layout. Pictures, charts and formatting are left as they are.</p></div></div></section>
+
+<section id="viewer3d" class="page"><div class="panel v3d-studio">
+<h3>🧊 3D Studio <span id="v3dTitle" class="v3d-ttl"></span></h3>
+<p class="v3d-sub">Make any molecule, shape or object. Rotate it with the mouse or your finger, zoom with the wheel or pinch, change the background, then take it anywhere.</p>
+<div class="v3d-card">
+<div class="v3d-row"><span class="v3d-ic">⚗️</span><input id="v3dName" placeholder="Molecule name, e.g. caffeine, glucose, benzene" onkeydown="if(event.key==='Enter')v3dGo()"><button onclick="v3dGo()">Show molecule</button></div>
+<div class="v3d-row"><span class="v3d-ic">✨</span><input id="v3dDesc" placeholder="Any object (red tractor, elephant…) or a change (make the wheels bigger)" onkeydown="if(event.key==='Enter')v3dAI()"><button onclick="v3dAI()">Build</button><button class="ghost" onclick="v3dEdit()">✏️ Change it</button></div>
+<div class="chips" id="v3dEngine"></div>
+<details class="v3d-ex" open><summary>Ready-made models (tap one)</summary><div id="v3dEx"></div></details>
+</div>
+<div class="v3d-stage" id="v3dStage">
+<div id="v3dBox" class="v3d-box"></div><div id="v3dScene" class="v3d-box" style="display:none"></div>
+<div class="v3d-ovl"><button id="v3dSpinBtn" onclick="v3dSpin()" title="Spin / stop">⏯</button><button onclick="v3dReset()" title="Reset view">⟲</button><button id="v3dFloorBtn" onclick="v3dFloor()" title="Floor on / off">▭</button><button onclick="v3dFull()" title="Full screen">⛶</button></div>
+<div class="v3d-hint">Drag = rotate · Wheel / pinch = zoom · Double-click = reset</div>
+</div>
+<p id="v3dMsg" class="v3d-msg"></p>
+<div class="v3d-tools">
+<div class="v3d-grp"><b>Background</b><div id="v3dBgs" class="v3d-sws"></div><label class="v3d-pick" title="Pick any colour">🎨 <input type="color" id="v3dBgColor" value="#2a3a5a" oninput="v3dCustomBg(this.value)"></label></div>
+<div class="v3d-grp"><b>Molecule look</b><button class="ghost" onclick="v3dStyle('ballstick')">Ball &amp; stick</button><button class="ghost" onclick="v3dStyle('spacefill')">Spacefill</button><button class="ghost" onclick="v3dStyle('stick')">Sticks</button><button class="ghost" onclick="v3dLabels()">Atom labels</button></div>
+<div class="v3d-grp"><b>Take it with you</b><button onclick="v3dHtml()">💾 3D web page (rotatable)</button><button onclick="v3dGlb()">📦 3D model .glb (PowerPoint / Word)</button><button onclick="v3dEmbed()">📋 Copy embed code (websites)</button><button class="ghost" onclick="v3dCopy()">📋 Copy picture</button><button class="ghost" onclick="v3dPng()">⬇ PNG</button><button class="ghost" onclick="v3dGif()">🎞 Rotating GIF</button><button class="ghost" onclick="v3dFile()">🧪 Chemistry file</button>
+<small>Web page = opens in any browser, works offline, you can rotate it (send by WhatsApp / e-mail / Drive). .glb = in PowerPoint or Word: Insert &gt; 3D Models. Embed code = paste into your website or blog.</small></div>
+</div></div></section>
+
+<section id="imagegen" class="page"><div class="two"><div class="panel"><h3>🎨 Create Image</h3><p>Describe the picture you want. Uses your words exactly as typed. Any language works. Switch engine below (add your own API in Settings &gt; Image API). Press ✨ Improve only if you want AI to add detail.</p><div class="chips" id="igEngine"></div><textarea id="igPrompt" placeholder="e.g. A glowing blue dragon flying through a galaxy, ultra detailed"></textarea><p><small>Style</small></p><div class="chips" id="igStyles"></div><label>Size<select id="igSize"><option value="1024x1024">Square 1024×1024</option><option value="768x1024">Portrait 768×1024</option><option value="1024x768">Landscape 1024×768</option><option value="1280x720">Wide 1280×720</option></select></label><div class="actions"><button onclick="igGenerate()">🎨 Generate</button><button class="ghost" onclick="igImprove()">✨ Improve my prompt</button></div><p id="igMsg"></p></div><div class="panel"><div class="row"><h3>Your images</h3><button class="ghost" onclick="igClear()">Clear all</button></div><div id="igGallery" class="gallery"></div></div></div></section>
+
+<section id="tablegen" class="page"><div class="panel narrow"><h3>🗂 Create Table</h3><p>Describe the table. Dragon builds it, and you can copy it or download it as Excel / CSV.</p><textarea id="tbPrompt" placeholder="e.g. Weekly study plan for class 10: day, subject, topic, hours"></textarea><div class="actions"><button onclick="tbGenerate()">🗂 Create table</button><button class="ghost" onclick="tbNote()">💾 Save as note</button><button class="ghost" onclick="tbChat()">💬 Edit in chat</button></div><p id="tbMsg"></p><div id="tbOut" class="bubble md tb-out"></div></div></section>
+
+<section id="mathoffline" class="page"><iframe id="mathFrame" title="Maths Solver (Offline)" data-src="maths-offline.html" style="width:100%;height:calc(100vh - 150px);min-height:480px;border:1px solid var(--line);border-radius:14px;background:#0a1226"></iframe></section>
+
+<section id="settings" class="page"><div class="settings-grid">
+<div class="panel"><h3>Dragon Settings</h3>
+<label>Your name<input id="userName" placeholder="Your name"></label>
+<label>Language (Dragon replies in this language)<input id="langInput" list="langList" placeholder="Type or pick: English, தமிழ், Français…" autocomplete="off" oninput="dragonSetLang(this.value)" onchange="dragonSetLang(this.value)"></label>
+<datalist id="langList"><option value="English"><option value="Tamil (தமிழ்)"><option value="Hindi (हिन्दी)"><option value="French (Français)"><option value="Spanish (Español)"><option value="German (Deutsch)"><option value="Telugu (తెలుగు)"><option value="Malayalam (മലയാളം)"><option value="Kannada (ಕನ್ನಡ)"><option value="Marathi (मराठी)"><option value="Bengali (বাংলা)"><option value="Gujarati (ગુજરાતી)"><option value="Punjabi (ਪੰਜਾਬੀ)"><option value="Urdu (اردو)"><option value="Arabic (العربية)"><option value="Chinese (中文)"><option value="Japanese (日本語)"><option value="Korean (한국어)"><option value="Russian (Русский)"><option value="Portuguese (Português)"><option value="Italian (Italiano)"><option value="Indonesian"><option value="Turkish (Türkçe)"></datalist>
+<div class="chips" id="langChips"></div><p><small id="langMsg"></small></p>
+<label>Maths Solver (online mode) · API key<input id="mtKey" type="password" placeholder="Anthropic API key (sk-ant-…) — optional" autocomplete="off" oninput="mtSaveKeys()"></label>
+<label>Maths Solver · Workspace ID (optional)<input id="mtWs" placeholder="Workspace ID (optional)" autocomplete="off" oninput="mtSaveKeys()"></label>
+<p><small>The offline Maths Solver and Dragon chat solve maths with no key. This key is only for the solver's “Online AI” mode. Saved on this PC.</small></p>
+<div class="learnbox"><h4 style="margin:14px 0 4px">🔒 App Lock</h4><label class="switch" style="margin:6px 0"><input id="lockOn" type="checkbox" onchange="dragonLockSet(this.checked,document.getElementById('lockPassSet').value);lockRefresh()"><span class="sw-track"></span><span class="sw-text">Ask for a password when Dragon starts</span></label><label>Password<input id="lockPassSet" type="password" placeholder="Password" autocomplete="off" oninput="dragonLockSet(dragonLockEnabled(),this.value)"></label><p><small id="lockMsgSettings"></small></p></div>
+<div class="learnbox"><h4 style="margin:14px 0 4px">🧠 Dragon learning</h4><label class="switch" style="margin:6px 0"><input id="learnOn" type="checkbox" onchange="dragonLearn.setOn(this.checked)"><span class="sw-track"></span><span class="sw-text">Learn from my 👍 / 👎 and corrections</span></label><label class="switch" style="margin:6px 0"><input id="learnCheck" type="checkbox" onchange="localStorage.setItem('dragon_learn_check',this.checked?'1':'0')"><span class="sw-track"></span><span class="sw-text">Cross-check my corrections first (only learn what is verified)</span></label><p><small id="learnStat"></small></p><div class="actions"><button class="ghost" onclick="learnShow()">📖 Show lessons</button><button class="ghost" onclick="learnExport()">⬇ Export</button><button class="ghost" onclick="learnClear()">🗑 Clear all</button></div><div id="learnList"></div></div>
+<label class="switch" style="margin:8px 0"><input id="introOn" type="checkbox" onchange="dragonIntroSet(this.checked)"><span class="sw-track"></span><span class="sw-text">🎬 Play the entry video before the password when Dragon opens</span></label>
+<div class="actions"><button class="ghost" onclick="dragonIntroPlay(true)">▶ Replay intro</button> <button class="ghost" onclick="openMini()">🔵 Open mini chat</button> <button class="ghost" onclick="openHist()">🕘 Open chat history</button></div>
+<button onclick="saveSettings()">Save Settings</button><hr><p>AI backend: <span id="settingsStatus">checking…</span></p>
+</div>
+
+<div class="panel"><h3>AI connection</h3><label>Provider<select id="provider" onchange="dragonProviderChange()"></select></label><label>API key<input id="apiKey" type="password" autocomplete="off" oninput="window.dragonDetectKey&&dragonDetectKey()"></label><label>Model name<input id="modelName" list="modelList" autocomplete="off"></label><datalist id="modelList"></datalist><label>Image model (optional, empty = automatic)<input id="imageModel" placeholder="Automatic"></label><label>Base URL (only for Custom)<input id="baseUrl"></label><div class="actions"><button onclick="saveApiSettings()">Save</button><button class="ghost" onclick="testApiKey()">Test key</button><button class="ghost" onclick="listApiModels()">🔍 Find models</button><button class="ghost" onclick="removeApiKey()">Remove key</button></div><p id="keyMsg"></p><p><small>Your key is stored only in this browser. Image questions on Groq automatically use a vision model.</small></p>
+<hr><h3>🌐 Web search (Tavily)</h3><label>Tavily API key<input id="tavilyKey" type="password" autocomplete="off" placeholder="tvly-..."></label><div class="actions"><button onclick="saveTavily()">Save</button><button class="ghost" onclick="testTavily()">Test</button><button class="ghost" onclick="removeTavily()">Remove</button></div><p id="tavilyMsg"></p><p><small>Get a free key at tavily.com, save it here, then tick "🌐 Web search" in Dragon Chat.</small></p>
+<hr><h3>🎨 Image API (Create Image)</h3><label>Service<select id="slImgPreset" onchange="slImgChange()"></select></label><label>API key<input id="slImgKey" type="password" autocomplete="off"></label><label>Model<input id="slImgModel"></label><label>Base URL<input id="slImgBase"></label><div class="actions"><button onclick="saveImgSlot()">Save</button><button class="ghost" onclick="testImgSlot()">Test key</button><button class="ghost" onclick="removeImgSlot()">Remove</button></div><p id="slImgMsg"></p><p><small id="slImgNote"></small></p>
+<hr><h3>🧊 3D API (3D Viewer)</h3><label>Service<select id="sl3dPreset" onchange="sl3dChange()"></select></label><label>API key<input id="sl3dKey" type="password" autocomplete="off"></label><label>Model (Pollinations only)<input id="sl3dModel"></label><div class="actions"><button onclick="save3dSlot()">Save</button><button class="ghost" onclick="test3dSlot()">Test key</button><button class="ghost" onclick="remove3dSlot()">Remove</button></div><p id="sl3dMsg"></p><p><small id="sl3dNote"></small></p>
+<p><small>Keys are stored only in this browser. Free Pollinations images and the built-in 3D keep working without any key; the buttons on each page switch between them and your API.</small></p>
+</div>
+
+<div class="panel"><h3>🎨 Appearance</h3><p>Background</p><div id="bgSwatches" class="swatches"></div><label>Custom background colour<input type="color" id="bgColor" oninput="dragonSetBg(this.value)"></label><p>Accent / icon colour (buttons, glow, dragon logo)</p><div id="accSwatches" class="swatches"></div><label>Custom accent colour<input type="color" id="accColor" oninput="dragonSetAccent(this.value)"></label><p id="themeName"></p><div class="actions"><button class="ghost" onclick="dragonResetTheme()">Reset colours</button></div>
+<hr><h3>⚡ Performance &amp; Storage (Web Edition)</h3>
+<p><small>Runs in your browser — no Electron, no hidden PowerShell, no always-on-top process. The entry video plays before the App Lock password; 3D and KaTeX load only when needed.</small></p>
+<div id="storageInfo" class="msgline">Checking storage…</div>
+<div class="actions"><button class="ghost" onclick="dragonStorageClean()">🧹 Trim old chats &amp; images</button><button class="ghost" onclick="dragonBackup()">⬇ Back up my data</button><button class="ghost" onclick="$('backupFile').click()">⬆ Restore backup</button><input type="file" id="backupFile" accept=".json" style="display:none" onchange="dragonRestore(this)"></div>
+<hr><h3>🐉 About</h3><p><b>Dragon AI — Web Edition</b> was created by <b>K. Rupesh Balaji</b> on 24 October 2026.</p><p><small>Version 2.0 · Browser-only · Optimized for low RAM and CPU</small></p></div>
+</div></section>
+</main></div>
+
+<!-- Dragon ball quick chat: the in-browser replacement for the OS floating ball -->
+<div id="quickFab" class="quick-fab" title="Dragon Ball Quick Chat (Ctrl+Shift+D)"></div>
+<div id="quickPanel" class="quick-panel" aria-label="Quick chat">
+  <div class="quick-head"><b>🐉 Dragon Quick Chat</b><span><button class="mini ghost" onclick="openMini()" title="Open the small Dragon Mini chat window">🔵 Mini</button><button class="mini ghost" onclick="go('chat');toggleQuickChat(false)" title="Open full chat">⤢ Full</button><button class="mini ghost" onclick="toggleQuickChat(false)" title="Close">✕</button></span></div>
+  <div id="quickMessages" class="quick-messages"></div>
+  <div class="quick-input"><input id="quickText" placeholder="Ask Dragon quickly…" autocomplete="off" onkeydown="if(event.key==='Enter')quickSend()"><button onclick="quickSend()">➤</button></div>
+  <div class="quick-foot">Esc to close · Synced with Dragon Chat</div>
+</div>
+
+<!-- Command palette (Ctrl+K) -->
+<div id="cmdModal" class="histmodal" onclick="if(event.target===this)closeCmd()"><div class="histpanel" style="max-width:520px"><div class="hist-head"><b>⌘ Jump to…</b><button class="mini ghost" onclick="closeCmd()">✕</button></div><input id="cmdSearch" placeholder="Type a page or action…" oninput="renderCmd()"><div id="cmdList"></div></div></div>
+
+<!-- Chat history popup -->
+<div class="histmodal" id="histModal" onclick="if(event.target===this)closeHist()"><div class="histpanel" id="histPanel"><div class="hist-head"><b>🕘 Chat history</b><span><button class="mini" onclick="newChat();closeHist();go('chat')">＋ New</button> <button class="mini ghost" onclick="closeHist()" title="Close">✕</button></span></div><input id="histSearch" placeholder="Search chats…" oninput="renderHistory()"><div id="histList"></div><button class="ghost mini-wide" onclick="clearAllChats()">Delete all history</button></div></div>
+
+<script defer src="mathcore.js"></script>
+<script defer src="chatwidgets.js"></script>
+<script defer src="shim.js"></script>
+<script defer src="render.js"></script>
+<script defer src="app.js"></script>
+<script defer src="extras.js"></script>
+<script defer src="tools.js"></script>
+<script defer src="web-ui.js"></script>
+</body>
+</html>

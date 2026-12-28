@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dragon AI Mini</title>
+<link rel="icon" type="image/png" href="ball-dragon.png">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="lock.js"></script>
+<script src="ball-assets.js"></script><script src="theme.js"></script>
+<style>
+html,body{height:100%;margin:0;overflow:hidden}
+body{display:flex;flex-direction:column;font-size:14px;min-height:0}
+#mh{display:flex;align-items:center;gap:6px;padding:7px 9px;border-bottom:1px solid var(--line);background:var(--aside);flex:0 0 auto}
+#mh .brand{padding:0;display:flex}#mh .brand img{width:26px;height:26px;border-radius:8px;box-shadow:none}
+#mh b{font-size:14px}#mh .sp{flex:1}
+#mh label{display:flex;align-items:center;gap:3px;cursor:pointer;color:var(--muted)}#mh label input{width:auto;margin:0}
+#mh button{padding:4px 9px;font-size:12px;border-radius:8px}
+#messages{flex:1 1 auto;min-height:0;overflow-y:auto;padding:6px 9px;scrollbar-width:thin}
+#messages .msg{margin:6px 0}
+#messages .bubble{max-width:96%;padding:9px 11px;font-size:14px;line-height:1.5;border-radius:12px}
+#messages .bubble.md{font-size:14px}
+#messages .gen-img{width:100%}
+.macts{margin-top:6px;opacity:.8}.macts button{padding:2px 7px;font-size:12px;border-radius:7px}
+#mc{display:flex;gap:6px;padding:8px 9px;border-top:1px solid var(--line);background:var(--aside);flex:0 0 auto;align-items:flex-end}
+#mc textarea{flex:1;height:50px;min-height:50px;max-height:110px;resize:none;margin:0;padding:9px 11px;font-size:14px;border-radius:10px}
+#mc button{padding:10px 14px;border-radius:10px}
+.mdis{padding:3px 0 0;font-size:11px;border-top:1px solid var(--line);background:var(--aside)}
+.hint{color:var(--muted);text-align:center;padding:14px 6px;line-height:1.6}
+</style></head>
+<body>
+<div id="mh"><span class="brand"><img id="mlogo" alt=""></span><b>Dragon AI</b><span class="sp"></span>
+<label class="switch" title="Search the web (needs a Tavily key)"><input id="webMode" type="checkbox"><span class="sw-track"></span><span class="sw-text">🌐</span></label>
+<button class="ghost" onclick="newChat()" title="New chat">＋</button>
+<button onclick="openFull()" title="Open the full Dragon AI app">⤢ Full app</button>
+<button class="ghost" onclick="window.close()" title="Close (Esc)">✕</button></div>
+<div id="messages"></div>
+<div class="disclaimer mdis">Dragon can make mistakes, so cross-check.</div>
+<div id="mc"><textarea id="chatInput" placeholder="Ask Dragon…  (Enter = send)"></textarea><button onclick="sendChat()">➤</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="mathcore.js"></script><script src="chatwidgets.js"></script><script src="shim.js"></script><script src="render.js"></script><script src="extras.js"></script><script src="tools.js"></script><script src="mini.js"></script>
+</body></html>
