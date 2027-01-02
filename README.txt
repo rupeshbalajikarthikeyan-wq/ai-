@@ -54,6 +54,27 @@ RAM & CPU:
   * Object URLs are revoked after use; chat history, learning data and
     image galleries have strict storage caps to stop RAM/storage growth.
 
+INTERFACE v4 — "DRAGON HUD" (redesigned):
+  * New sci-fi HUD look: dark navy glass panels, glowing cyan accents,
+    thin corner brackets, icon-only left nav rail (expands on hover /
+    focus with labels), sticky top status strip with the live Dragon
+    Core status, activity state pill (IDLE / LISTENING / THINKING /
+    SPEAKING) and clock.
+  * Home hero has a holographic "Dragon Core" orb — concentric rotating
+    segmented rings, tick rings, sweep scan and the original dragon ball
+    in the centre — above a Command Deck (ask box + suggestion chips).
+  * The orb reacts to you: it pulses and ripples when you send a
+    question, type, use voice or switch pages; rings speed up while
+    Dragon is thinking; it vibrates with an equaliser while Dragon
+    speaks / answers. The mini orb in the top bar and the Quick Chat
+    ball react too (all pages, not only Home).
+  * Light and custom themes still work (colours follow your accent);
+    the orb stage stays dark so the hologram stays readable.
+  * All animations are lightweight CSS transforms, pause automatically
+    while the tab is hidden and are switched off for reduced-motion.
+  * Lock screen, splash screen and command palette (Ctrl+K) restyled to
+    match (line icons for pages, same shortcuts and behaviour).
+
 FEATURES KEPT & POLISHED:
   * All newest features from the Electron app: cross-checked Dragon
     learning, Word newline fix, 6-source molecule lookup, Excel styles

@@ -43,6 +43,7 @@ function apply(){
    '--hero':`linear-gradient(135deg,${rgba(mix(base,'#ffffff',.05),.95)},${rgba(mix(base,'#000000',.3),.92)})`,'--dash':rgba(mix(base,accent,.1),.78)};
  }
  v['--blue']=accent;v['--blue2']=mix(accent,'#000000',.32);v['--glow']=rgba(accent,.25);
+ v['--blue08']=rgba(accent,.08);v['--blue15']=rgba(accent,.15);v['--blue25']=rgba(accent,.25);v['--blue45']=rgba(accent,.45);v['--blue70']=rgba(accent,.7);v['--blue90']=rgba(accent,.9);
  v['--hue']=Math.round(hue(accent)-hue('#54c8ff'))+'deg';
  v['--onaccent']=lum(accent)>0.6?'#10202e':'#ffffff';
  for(const k in v)root.style.setProperty(k,v[k]);
@@ -82,7 +83,7 @@ function setIcons(){loadBall(()=>{try{
  const man={name:'Dragon AI',short_name:'Dragon AI',display:'standalone',background_color:'#050b18',theme_color:'#050b18',start_url:'.',icons:[{src:u192,sizes:'192x192',type:'image/png'},{src:u512,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
  set('link[rel=manifest]','manifest','data:application/manifest+json;base64,'+btoa(unescape(encodeURIComponent(JSON.stringify(man)))));
  const logo=ballCanvas(acc,128,.04).toDataURL('image/png');
- document.querySelectorAll('.brand img,#splash img').forEach(i=>{i.src=logo;i.style.filter='none'});
+ document.querySelectorAll('.brand img,#splash img,#orbBall,#hudOrb img').forEach(i=>{i.src=logo;i.style.filter='none';});
  const fab=document.getElementById('quickFab');
  if(fab){fab.textContent='';const img=document.createElement('img');img.src=logo;img.alt='Dragon ball';img.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:contain';fab.appendChild(img)}
 }catch(e){}})}

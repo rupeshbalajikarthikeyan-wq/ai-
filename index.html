@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050b18">
+<meta name="theme-color" content="#030812">
 <meta name="description" content="Dragon AI — your personal AI assistant that runs right in the browser. Low RAM, no installs, no background services.">
 <title>Dragon AI</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -13,52 +13,171 @@
 <script defer src="theme.js"></script>
 <script defer src="intro.js"></script>
 </head>
-<body>
+<body data-dragon="idle">
 
-<div id="splash"><img src="dragon.jpg" alt=""><h1>DRAGON AI</h1><p>Learn · Solve · Organize · Create</p></div>
+<!-- HUD icon sprite (line icons for the nav rail and command deck) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.8 12 3.2l9 7.6V20a1 1 0 0 1-1 1h-5.2v-6.2H9.2V21H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4H3.6l2.1-4.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.3 11.5h.01M12 11.5h.01M15.7 11.5h.01"/></symbol>
+  <symbol id="i-sigma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 4.5h-13l6.5 7.5-6.5 7.5h13"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v3.5M8.5 18.5h7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.4" cy="9.4" r="1.4"/><path d="m21 15-4.6-4.6L7 20"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8.5 4.6v9.2L12 21.2l-8.5-4.6V7.4z"/><path d="M3.5 7.4 12 12l8.5-4.6M12 12v9.2"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M3 14.8h18M9.5 4v16"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.2" r="7.8"/><path d="M12 9.4v4l2.6 1.6M9.5 2.5h5M18.3 6.3l1.6-1.6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 1 0-12 0c0 6.5-2.5 8.5-2.5 8.5h17S18 15 18 8.5z"/><path d="M10 20.5a2.1 2.1 0 0 0 4 0"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7.5 18.5 3 20l1.5-4.5z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.2L5 21V4.5A1.5 1.5 0 0 1 6.5 3z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5 10.8 13.2"/><path d="M21.5 2.5 14.8 21.5l-4-8.3-8.3-4z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5 9.3 11.7 4.5 10l4.8-1.7z"/><path d="M18.5 15.5l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></symbol>
+</svg>
+
+<div id="splash"><div class="sp-ball"><img src="dragon.jpg" alt=""><i></i></div><h1>DRAGON AI</h1><p>Learn · Solve · Organize · Create</p><div class="sp-bar"><i></i></div></div>
 
 <div class="shell">
 <aside>
   <div class="brand"><img src="dragon.jpg" alt="Dragon AI"><div><b>Dragon AI</b><small>Personal Intelligence</small></div></div>
   <div class="nav-label"><span>Workspace</span></div>
-  <nav id="nav">
-    <button class="active" data-page="home"><i>⌂</i><span>Home</span></button>
-    <button data-page="chat"><i>◈</i><span>Dragon Chat</span></button>
-    <button data-page="solver"><i>∑</i><span>Math Solver</span></button>
-    <button data-page="mathoffline"><i>🧮</i><span>Maths (Offline)</span></button>
-    <button data-page="study"><i>📚</i><span>Study Mode</span></button>
-    <button data-page="image"><i>📷</i><span>Image Solver</span></button>
+  <nav id="nav" aria-label="Pages">
+    <button class="active" data-page="home" data-icon="⌂" title="Home"><i><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></i><span>Home</span></button>
+    <button data-page="chat" data-icon="◈" title="Dragon Chat"><i><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></i><span>Dragon Chat</span></button>
+    <button data-page="solver" data-icon="∑" title="Math Solver"><i><svg class="ic" aria-hidden="true"><use href="#i-sigma"/></svg></i><span>Math Solver</span></button>
+    <button data-page="mathoffline" data-icon="🧮" title="Maths (Offline)"><i><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></i><span>Maths (Offline)</span></button>
+    <button data-page="study" data-icon="📚" title="Study Mode"><i><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></i><span>Study Mode</span></button>
+    <button data-page="image" data-icon="📷" title="Image Solver"><i><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg></i><span>Image Solver</span></button>
     <div class="nav-label"><span>Create</span></div>
-    <button data-page="imagegen"><i>🎨</i><span>Create Image</span></button>
-    <button data-page="gifmaker"><i>🎞</i><span>GIF Maker</span></button>
-    <button data-page="docs"><i>📄</i><span>Documents</span></button>
-    <button data-page="viewer3d"><i>🧊</i><span>3D Viewer</span></button>
-    <button data-page="tablegen"><i>🗂</i><span>Create Table</span></button>
+    <button data-page="imagegen" data-icon="🎨" title="Create Image"><i><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></i><span>Create Image</span></button>
+    <button data-page="gifmaker" data-icon="🎞" title="GIF Maker"><i><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg></i><span>GIF Maker</span></button>
+    <button data-page="docs" data-icon="📄" title="Documents"><i><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></i><span>Documents</span></button>
+    <button data-page="viewer3d" data-icon="🧊" title="3D Viewer"><i><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg></i><span>3D Viewer</span></button>
+    <button data-page="tablegen" data-icon="🗂" title="Create Table"><i><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg></i><span>Create Table</span></button>
     <div class="nav-label"><span>Organize</span></div>
-    <button data-page="timer"><i>⏱</i><span>Timer</span></button>
-    <button data-page="planner"><i>▦</i><span>Timetable</span></button>
-    <button data-page="reminders"><i>◷</i><span>Reminders</span></button>
-    <button data-page="notes"><i>📝</i><span>Notes</span></button>
-    <button data-page="studyNotes"><i>📖</i><span>Study Notes</span></button>
+    <button data-page="timer" data-icon="⏱" title="Timer &amp; Stopwatch"><i><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></i><span>Timer</span></button>
+    <button data-page="planner" data-icon="▦" title="Timetable"><i><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></i><span>Timetable</span></button>
+    <button data-page="reminders" data-icon="◷" title="Reminders"><i><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></i><span>Reminders</span></button>
+    <button data-page="notes" data-icon="📝" title="Notes"><i><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg></i><span>Notes</span></button>
+    <button data-page="studyNotes" data-icon="📖" title="Study Notes"><i><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg></i><span>Study Notes</span></button>
     <div class="nav-label"><span>System</span></div>
-    <button data-page="settings"><i>⚙</i><span>Settings</span></button>
+    <button data-page="settings" data-icon="⚙" title="Settings"><i><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></i><span>Settings</span></button>
   </nav>
-  <div class="side-foot"><div class="side-status"><span class="dot"></span><span id="backendStatus">Checking Dragon Core…</span></div></div>
+  <div class="side-foot"><div class="side-status"><span class="dot"></span><span>Systems nominal</span></div></div>
 </aside>
 
 <main>
-<header class="top">
-  <div><h2 id="title">Home</h2><p id="subtitle">Your personal intelligence workspace.</p></div>
+<header class="hud-top">
+  <div class="hud-title">
+    <span class="hud-orb" id="hudOrb" aria-hidden="true"><img src="dragon.jpg" alt=""><i></i></span>
+    <div class="hud-titles"><h2 id="title">Home</h2><p id="subtitle">Your personal intelligence workspace.</p></div>
+  </div>
+  <div class="hud-pills">
+    <span class="pill core-pill" title="Dragon Core status"><i class="dot"></i><span id="backendStatus">Checking Dragon Core…</span></span>
+    <span class="pill hide-md" title="Runs entirely in your browser"><b>LOW-RAM</b>&nbsp;·&nbsp;BROWSER ONLY</span>
+    <span class="pill state-pill" id="hudState" title="Dragon activity" aria-live="polite"><i></i><b>IDLE</b></span>
+  </div>
   <div class="clock-wrap"><div class="clock" id="clock">--:--</div><small id="dateLabel">--</small></div>
 </header>
 
+<div class="content">
 <section id="home" class="page active">
-  <div class="home-hero">
+  <div class="home-hero reactor">
     <div class="hh-text">
-      <span class="eyebrow">🐉 YOUR PERSONAL INTELLIGENCE · IN THE BROWSER</span>
+      <span class="eyebrow"><i></i> Your personal intelligence · In the browser</span>
       <h1 id="greet">Hello! 👋</h1>
-      <p>Ask questions, solve maths offline, study smarter, organize your day, and create documents, images and 3D models — with almost no background memory use.</p>
-      <div class="ask-box" id="homeAskBox"><input id="homeAsk" placeholder="Ask Dragon anything…  (e.g. Solve 2x + 7 = 19)" autocomplete="off"><button onclick="homeAsk()">Ask ✦</button></div>
+      <p class="hh-lead">Ask questions, solve maths offline, study smarter, organize your day, and create documents, images and 3D models — with almost no background memory use.</p>
+      <div class="hh-stats" aria-hidden="true">
+        <div class="hh-stat"><b>17</b><span>Modules</span></div>
+        <div class="hh-stat"><b>0</b><span>Background apps</span></div>
+        <div class="hh-stat"><b>1</b><span>Browser tab</span></div>
+        <div class="hh-stat"><b>∞</b><span>Questions</span></div>
+      </div>
+    </div>
+
+    <div class="orb-bay">
+      <div class="orb-stage" id="orbStage" role="img" aria-label="Dragon holographic core">
+        <span class="orb-corner c1"></span><span class="orb-corner c2"></span><span class="orb-corner c3"></span><span class="orb-corner c4"></span>
+        <span class="orb-tag t1">DRAGON CORE <b>// V2.0</b></span>
+        <span class="orb-tag t2">NEURAL LINK <b>● ONLINE</b></span>
+        <span class="orb-tag t3">STATE <b id="orbMode">IDLE</b></span>
+        <span class="orb-tag t4">LOCAL <b>· SECURE</b></span>
+        <div class="orb-rig">
+          <span class="orb-ripple"></span>
+          <span class="orb-scan"></span>
+          <svg class="orb-svg" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="orbG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".45" stop-color="var(--blue)"/><stop offset="1" stop-color="var(--blue2)"/></linearGradient>
+              <linearGradient id="orbG2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset="1" stop-color="#ffffff" stop-opacity=".85"/></linearGradient>
+              <radialGradient id="orbCore" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--blue)" stop-opacity=".62"/><stop offset=".55" stop-color="var(--blue)" stop-opacity=".2"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="320" cy="320" r="308" fill="none" stroke="var(--blue)" stroke-opacity=".16" stroke-width="1"/>
+            <g stroke="var(--blue)" stroke-width="2" stroke-linecap="round" opacity=".75"><path d="M320 6v14M320 620v14M6 320h14M620 320h14"/></g>
+            <circle class="orb-halo" cx="320" cy="320" r="252" fill="url(#orbCore)" opacity=".8"/>
+            <g class="oring or1" fill="none" stroke-linecap="round">
+              <circle cx="320" cy="320" r="288" pathLength="360" stroke="url(#orbG1)" stroke-width="8" stroke-dasharray="62 298" transform="rotate(-118 320 320)"/>
+              <circle cx="320" cy="320" r="288" pathLength="360" stroke="url(#orbG2)" stroke-width="8" stroke-dasharray="44 316" transform="rotate(8 320 320)"/>
+              <circle cx="320" cy="320" r="288" pathLength="360" stroke="var(--blue)" stroke-width="5" stroke-dasharray="30 330" transform="rotate(88 320 320)" opacity=".9"/>
+              <circle cx="320" cy="320" r="288" pathLength="360" stroke="#ffffff" stroke-width="3" stroke-dasharray="20 340" transform="rotate(-48 320 320)" opacity=".95"/>
+              <circle cx="320" cy="320" r="288" pathLength="360" stroke="var(--blue)" stroke-width="12" stroke-dasharray="1.1 358.9" transform="rotate(160 320 320)" opacity=".95"/>
+              <circle cx="320" cy="320" r="288" pathLength="360" stroke="var(--blue)" stroke-width="10" stroke-dasharray=".8 359.2" transform="rotate(205 320 320)" opacity=".9"/>
+            </g>
+            <g class="oring or2" fill="none">
+              <circle cx="320" cy="320" r="262" pathLength="360" stroke="var(--blue)" stroke-width="11" stroke-dasharray=".55 2.45" opacity=".42"/>
+              <circle cx="320" cy="320" r="262" pathLength="360" stroke="var(--blue)" stroke-width="19" stroke-dasharray=".5 5.5" opacity=".7"/>
+            </g>
+            <g fill="none"><circle cx="320" cy="320" r="246" stroke="var(--blue)" stroke-width="1.6" opacity=".55"/><circle cx="320" cy="320" r="236" stroke="var(--blue)" stroke-width="1" opacity=".28"/></g>
+            <g class="oring or3" fill="none" stroke-linecap="round">
+              <circle cx="320" cy="320" r="222" pathLength="360" stroke="url(#orbG1)" stroke-width="5" stroke-dasharray="98 262" transform="rotate(-44 320 320)"/>
+              <circle cx="320" cy="320" r="222" pathLength="360" stroke="var(--blue2)" stroke-width="5" stroke-dasharray="42 318" transform="rotate(116 320 320)" opacity=".9"/>
+              <circle cx="320" cy="320" r="222" pathLength="360" stroke="#b46bff" stroke-width="4.5" stroke-dasharray="24 336" transform="rotate(166 320 320)" opacity=".9"/>
+              <circle cx="320" cy="320" r="222" pathLength="360" stroke="var(--blue)" stroke-width="10" stroke-dasharray="1 359" transform="rotate(62 320 320)" opacity=".9"/>
+            </g>
+            <circle cx="320" cy="320" r="214" fill="none" stroke="var(--blue)" stroke-width="1.2" opacity=".3"/>
+            <g class="oring or4" fill="none" stroke-linecap="round">
+              <circle cx="320" cy="320" r="196" pathLength="360" stroke="var(--blue)" stroke-width="3.5" stroke-dasharray="52 308" transform="rotate(24 320 320)" opacity=".95"/>
+              <circle cx="320" cy="320" r="196" pathLength="360" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="9 351" transform="rotate(8 320 320)" opacity=".8"/>
+              <circle cx="320" cy="320" r="196" pathLength="360" stroke="var(--blue)" stroke-width="7" stroke-dasharray=".8 3.2" opacity=".35"/>
+            </g>
+            <g fill="none" stroke="var(--blue)" opacity=".6">
+              <circle cx="320" cy="320" r="180" stroke-width="1.2" opacity=".5"/>
+              <path d="M320 138v12M320 490v12M138 320h12M490 320h12" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M320 84v8M320 548v8M84 320h8M548 320h8" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+            </g>
+            <g fill="var(--blue)" opacity=".85"><circle cx="444" cy="196" r="3"/><circle cx="196" cy="444" r="3"/><circle cx="196" cy="196" r="2.2"/><circle cx="444" cy="444" r="2.2"/></g>
+            <g class="oring or5" fill="none" stroke-linecap="round">
+              <circle cx="320" cy="320" r="160" pathLength="360" stroke="url(#orbG2)" stroke-width="4" stroke-dasharray="66 294" transform="rotate(34 320 320)"/>
+              <circle cx="320" cy="320" r="160" pathLength="360" stroke="var(--blue2)" stroke-width="3.5" stroke-dasharray="22 338" transform="rotate(-140 320 320)" opacity=".9"/>
+              <circle cx="320" cy="320" r="160" pathLength="360" stroke="#b46bff" stroke-width="3" stroke-dasharray="12 348" transform="rotate(202 320 320)" opacity=".9"/>
+            </g>
+            <g fill="none">
+              <circle cx="320" cy="320" r="138" stroke="var(--blue)" stroke-width="1.2" opacity=".3"/>
+              <circle cx="320" cy="320" r="126" pathLength="360" stroke="var(--blue)" stroke-width="7" stroke-dasharray=".7 2.55" opacity=".32"/>
+            </g>
+            <circle class="orb-coreglow" cx="320" cy="320" r="116" fill="url(#orbCore)"/>
+            <circle cx="320" cy="320" r="92" fill="none" stroke="var(--blue)" stroke-width="1.6" opacity=".55"/>
+            <g class="oring or6" fill="none" stroke-linecap="round">
+              <circle cx="320" cy="320" r="100" pathLength="360" stroke="url(#orbG1)" stroke-width="5" stroke-dasharray="58 302" transform="rotate(-64 320 320)"/>
+              <circle cx="320" cy="320" r="100" pathLength="360" stroke="var(--blue)" stroke-width="4" stroke-dasharray="26 334" transform="rotate(72 320 320)" opacity=".9"/>
+              <circle cx="320" cy="320" r="86" pathLength="360" stroke="var(--blue)" stroke-width="6" stroke-dasharray=".8 3.2" opacity=".55"/>
+            </g>
+          </svg>
+          <div class="orb-core"><img id="orbBall" src="dragon.jpg" alt=""></div>
+        </div>
+        <div class="orb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+
+    <div class="cmd-deck">
+      <div class="cmd-head"><span class="cmd-tag"><i></i> Command Deck</span><span class="cmd-hint">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> for the command palette</span></div>
+      <div class="ask-box" id="homeAskBox">
+        <svg class="ic ask-ic" aria-hidden="true"><use href="#i-spark"/></svg>
+        <input id="homeAsk" placeholder="Ask Dragon anything…  (e.g. Solve 2x + 7 = 19)" autocomplete="off" aria-label="Ask Dragon" onkeydown="if(event.key==='Enter')homeAsk()">
+        <button onclick="homeAsk()" title="Send to Dragon"><span>Ask Dragon</span><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
+      </div>
       <div class="suggest" id="chatSuggest">
         <button onclick="chatSuggest('Solve 2x + 7 = 19 step by step')">🧮 Solve an equation</button>
         <button onclick="chatSuggest('Explain photosynthesis like I am in class 10')">📚 Explain a topic</button>
@@ -67,7 +186,6 @@
         <button onclick="chatSuggest('Set a 25 minute focus timer')">⏱ Start a timer</button>
       </div>
     </div>
-    <img src="dragon.jpg" class="hero-dragon" alt="Dragon Ball">
   </div>
 
   <div id="setupNote" class="setup-note" style="display:none">
@@ -102,7 +220,7 @@
 <div class="chatbox"><div class="toolbar"><div class="tb-left"><b>Dragon Chat</b><button class="mini ghost" onclick="toggleQuickChat()" title="Pop-out quick chat">⚡ Quick</button></div><label class="switch"><input id="webMode" type="checkbox"><span class="sw-track"></span><span class="sw-text">🌐 Web search</span></label><button class="ghost" onclick="newChat()">＋ New chat</button><button class="ghost" onclick="openHist()">🕘 History</button></div>
 <div id="messages" class="messages"></div>
 <div id="attachChip" class="attach-chip" style="display:none"></div>
-<div class="composer"><input type="file" id="chatFile" accept="image/*" style="display:none"><textarea id="chatInput" placeholder="Ask Dragon anything…  (try: /image a blue dragon in space)" rows="1"></textarea><button class="ghost" onclick="$('chatFile').click()" title="Attach an image">📎</button><button class="ghost" id="voiceBtn" onclick="startDragonVoice()" title="Voice command">🎙</button><button class="ghost" id="autoReadBtn" onclick="toggleAutoRead()" title="Read Dragon replies aloud">🔊</button><button class="send" onclick="sendChat()" title="Send">➤</button></div>
+<div class="composer"><input type="file" id="chatFile" accept="image/*" style="display:none"><textarea id="chatInput" placeholder="Ask Dragon anything…  (try: /image a blue dragon in space)" rows="1" aria-label="Message Dragon"></textarea><button class="ghost" onclick="$('chatFile').click()" title="Attach an image">📎</button><button class="ghost" id="voiceBtn" onclick="startDragonVoice()" title="Voice command">🎙</button><button class="ghost" id="autoReadBtn" onclick="toggleAutoRead()" title="Read Dragon replies aloud">🔊</button><button class="send" onclick="sendChat()" title="Send" aria-label="Send"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button></div>
 <div class="disclaimer">Dragon can make mistakes, so please cross-check important information.</div></div>
 </div></section>
 
@@ -162,7 +280,7 @@
 
 <section id="tablegen" class="page"><div class="panel narrow"><h3>🗂 Create Table</h3><p>Describe the table. Dragon builds it, and you can copy it or download it as Excel / CSV.</p><textarea id="tbPrompt" placeholder="e.g. Weekly study plan for class 10: day, subject, topic, hours"></textarea><div class="actions"><button onclick="tbGenerate()">🗂 Create table</button><button class="ghost" onclick="tbNote()">💾 Save as note</button><button class="ghost" onclick="tbChat()">💬 Edit in chat</button></div><p id="tbMsg"></p><div id="tbOut" class="bubble md tb-out"></div></div></section>
 
-<section id="mathoffline" class="page"><iframe id="mathFrame" title="Maths Solver (Offline)" data-src="maths-offline.html" style="width:100%;height:calc(100vh - 150px);min-height:480px;border:1px solid var(--line);border-radius:14px;background:#0a1226"></iframe></section>
+<section id="mathoffline" class="page"><iframe id="mathFrame" title="Maths Solver (Offline)" data-src="maths-offline.html" style="width:100%;height:calc(100vh - 170px);min-height:480px;border:1px solid var(--line);border-radius:16px;background:#0a1226"></iframe></section>
 
 <section id="settings" class="page"><div class="settings-grid">
 <div class="panel"><h3>Dragon Settings</h3>
@@ -189,11 +307,12 @@
 
 <div class="panel"><h3>🎨 Appearance</h3><p>Background</p><div id="bgSwatches" class="swatches"></div><label>Custom background colour<input type="color" id="bgColor" oninput="dragonSetBg(this.value)"></label><p>Accent / icon colour (buttons, glow, dragon logo)</p><div id="accSwatches" class="swatches"></div><label>Custom accent colour<input type="color" id="accColor" oninput="dragonSetAccent(this.value)"></label><p id="themeName"></p><div class="actions"><button class="ghost" onclick="dragonResetTheme()">Reset colours</button></div>
 <hr><h3>⚡ Performance &amp; Storage (Web Edition)</h3>
-<p><small>Runs in your browser — no Electron, no hidden PowerShell, no always-on-top process. The entry video plays before the App Lock password; 3D and KaTeX load only when needed.</small></p>
+<p><small>Runs in your browser — no Electron, no hidden PowerShell, no always-on-top process. The entry video plays before the App Lock password; 3D and KaTeX load only when needed. The holographic core pauses when the tab is hidden and respects reduced-motion settings.</small></p>
 <div id="storageInfo" class="msgline">Checking storage…</div>
 <div class="actions"><button class="ghost" onclick="dragonStorageClean()">🧹 Trim old chats &amp; images</button><button class="ghost" onclick="dragonBackup()">⬇ Back up my data</button><button class="ghost" onclick="$('backupFile').click()">⬆ Restore backup</button><input type="file" id="backupFile" accept=".json" style="display:none" onchange="dragonRestore(this)"></div>
-<hr><h3>🐉 About</h3><p><b>Dragon AI — Web Edition</b> was created by <b>K. Rupesh Balaji</b> on 24 October 2026.</p><p><small>Version 2.0 · Browser-only · Optimized for low RAM and CPU</small></p></div>
+<hr><h3>🐉 About</h3><p><b>Dragon AI — Web Edition</b> was created by <b>K. Rupesh Balaji</b> on 24 October 2026.</p><p><small>Version 2.1 · Browser-only · Optimized for low RAM and CPU</small></p></div>
 </div></section>
+</div>
 </main></div>
 
 <!-- Dragon ball quick chat: the in-browser replacement for the OS floating ball -->
@@ -219,5 +338,6 @@
 <script defer src="extras.js"></script>
 <script defer src="tools.js"></script>
 <script defer src="web-ui.js"></script>
+<script defer src="hud.js"></script>
 </body>
 </html>

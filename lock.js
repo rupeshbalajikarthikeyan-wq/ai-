@@ -8,22 +8,23 @@
  window.dragonLockEnabled=enabled;
  window.dragonLockGet=pass;
  window.dragonLockSet=function(on,newPass){localStorage.setItem(EK,on?'1':'0');if(typeof newPass==='string'&&newPass.trim())localStorage.setItem(PK,newPass.trim())};
- function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
  function showLock(){
   if(document.getElementById('appLock'))return;
-  const d=document.createElement('div');d.id='appLock';
-  d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#050b18;display:flex;align-items:center;justify-content:center;padding:20px;font:15px system-ui,Segoe UI,sans-serif';
-  d.innerHTML='<div style="max-width:340px;width:100%;background:#0f1b30;border:1px solid #27374f;border-radius:16px;padding:28px;color:#eaf2ff;text-align:center">'
-   +'<div style="font-size:40px;margin-bottom:6px">🔒</div><h3 style="margin:0 0 4px">Dragon AI is locked</h3>'
-   +'<p style="color:#8aa0bd;margin:0 0 16px;font-size:13px">Enter the password to continue.</p>'
-   +'<input id="lockPass" type="password" placeholder="Password" autocomplete="off" style="width:100%;box-sizing:border-box;padding:11px;border-radius:9px;border:1px solid #27374f;background:#0c1627;color:#fff;margin-bottom:12px;font-size:15px;text-align:center">'
-   +'<button id="lockGo" style="width:100%;padding:11px;border:0;border-radius:9px;background:#54c8ff;color:#06203a;font-weight:700;cursor:pointer;font-size:15px">Unlock</button>'
-   +'<p id="lockMsg" style="color:#ff9a9a;min-height:16px;font-size:13px;margin:10px 0 0"></p></div>';
+  const d=document.createElement('div');d.id='appLock';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Dragon AI is locked');
+  d.innerHTML='<div class="lk-card">'
+   +'<div class="lk-ring"><img src="dragon.jpg" alt=""></div>'
+   +'<span class="lk-tag">SECURE ACCESS // DRAGON AI</span>'
+   +'<h3>Dragon AI is locked</h3>'
+   +'<p>Enter the password to continue.</p>'
+   +'<input id="lockPass" type="password" placeholder="Password" autocomplete="off" aria-label="Password">'
+   +'<button id="lockGo" type="button">Unlock</button>'
+   +'<p id="lockMsg" class="lk-msg" role="alert"></p>'
+   +'<div class="lk-foot">Dragon Core · Local Session</div></div>';
   document.body.appendChild(d);
-  const input=d.querySelector('#lockPass'),msg=d.querySelector('#lockMsg');
+  const card=d.querySelector('.lk-card'),input=d.querySelector('#lockPass'),msg=d.querySelector('#lockMsg');
   function tryUnlock(){
    if(input.value===pass()){sessionStorage.setItem(SK,'1');d.remove()}
-   else{msg.textContent='Wrong password. Try again.';input.value='';input.focus()}
+   else{msg.textContent='Wrong password. Try again.';input.value='';input.focus();card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake')}
   }
   d.querySelector('#lockGo').addEventListener('click',tryUnlock);
   input.addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock()});

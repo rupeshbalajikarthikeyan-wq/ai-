@@ -54,7 +54,7 @@
  window.openCmd=openCmd;window.closeCmd=closeCmd;
  window.renderCmd=function renderCmd(){
   const q=($('cmdSearch').value||'').toLowerCase().trim(),list=$('cmdList');if(!list)return;
-  const pages=[...document.querySelectorAll('button[data-page]')].map(b=>({label:(b.querySelector('i')?.textContent||'•')+'  '+(b.querySelector('span')?.textContent||b.dataset.page),hint:'Go to page',run:()=>{if(typeof go==='function')go(b.dataset.page)}}));
+  const pages=[...document.querySelectorAll('button[data-page]')].map(b=>({label:(b.dataset.icon||'•')+'  '+(b.querySelector('span')?.textContent||b.dataset.page),hint:'Go to page',run:()=>{if(typeof go==='function')go(b.dataset.page)}}));
   cmdItems=[...pages,...ACTIONS].filter(x=>!q||(x.label+' '+x.hint).toLowerCase().includes(q)).slice(0,12);
   list.innerHTML=cmdItems.length?cmdItems.map((x,i)=>`<button class="cmd-item" data-i="${i}"><span>${E(x.label)}</span><small>${E(x.hint)}</small></button>`).join(''):'<div class="empty">Nothing matches.</div>';
   list.querySelectorAll('.cmd-item').forEach(b=>b.onclick=()=>{const it=cmdItems[+b.dataset.i];closeCmd();if(it)it.run()});
