@@ -83,6 +83,7 @@
   <div class="clock-wrap"><div class="clock" id="clock">--:--</div><small id="dateLabel">--</small></div>
 </header>
 
+<div class="workspace">
 <div class="content">
 <section id="home" class="page active">
   <div class="home-hero reactor">
@@ -95,79 +96,6 @@
         <div class="hh-stat"><b>0</b><span>Background apps</span></div>
         <div class="hh-stat"><b>1</b><span>Browser tab</span></div>
         <div class="hh-stat"><b>∞</b><span>Questions</span></div>
-      </div>
-    </div>
-
-    <div class="orb-bay">
-      <div class="orb-stage" id="orbStage" role="img" aria-label="Dragon holographic core">
-        <span class="orb-corner c1"></span><span class="orb-corner c2"></span><span class="orb-corner c3"></span><span class="orb-corner c4"></span>
-        <span class="orb-tag t1">DRAGON CORE <b>// V2.0</b></span>
-        <span class="orb-tag t2">NEURAL LINK <b>● ONLINE</b></span>
-        <span class="orb-tag t3">STATE <b id="orbMode">IDLE</b></span>
-        <span class="orb-tag t4">LOCAL <b>· SECURE</b></span>
-        <div class="orb-rig">
-          <span class="orb-ripple"></span>
-          <span class="orb-scan"></span>
-          <svg class="orb-svg" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="orbG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".45" stop-color="var(--blue)"/><stop offset="1" stop-color="var(--blue2)"/></linearGradient>
-              <linearGradient id="orbG2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset="1" stop-color="#ffffff" stop-opacity=".85"/></linearGradient>
-              <radialGradient id="orbCore" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--blue)" stop-opacity=".62"/><stop offset=".55" stop-color="var(--blue)" stop-opacity=".2"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></radialGradient>
-            </defs>
-            <circle cx="320" cy="320" r="308" fill="none" stroke="var(--blue)" stroke-opacity=".16" stroke-width="1"/>
-            <g stroke="var(--blue)" stroke-width="2" stroke-linecap="round" opacity=".75"><path d="M320 6v14M320 620v14M6 320h14M620 320h14"/></g>
-            <circle class="orb-halo" cx="320" cy="320" r="252" fill="url(#orbCore)" opacity=".8"/>
-            <g class="oring or1" fill="none" stroke-linecap="round">
-              <circle cx="320" cy="320" r="288" pathLength="360" stroke="url(#orbG1)" stroke-width="8" stroke-dasharray="62 298" transform="rotate(-118 320 320)"/>
-              <circle cx="320" cy="320" r="288" pathLength="360" stroke="url(#orbG2)" stroke-width="8" stroke-dasharray="44 316" transform="rotate(8 320 320)"/>
-              <circle cx="320" cy="320" r="288" pathLength="360" stroke="var(--blue)" stroke-width="5" stroke-dasharray="30 330" transform="rotate(88 320 320)" opacity=".9"/>
-              <circle cx="320" cy="320" r="288" pathLength="360" stroke="#ffffff" stroke-width="3" stroke-dasharray="20 340" transform="rotate(-48 320 320)" opacity=".95"/>
-              <circle cx="320" cy="320" r="288" pathLength="360" stroke="var(--blue)" stroke-width="12" stroke-dasharray="1.1 358.9" transform="rotate(160 320 320)" opacity=".95"/>
-              <circle cx="320" cy="320" r="288" pathLength="360" stroke="var(--blue)" stroke-width="10" stroke-dasharray=".8 359.2" transform="rotate(205 320 320)" opacity=".9"/>
-            </g>
-            <g class="oring or2" fill="none">
-              <circle cx="320" cy="320" r="262" pathLength="360" stroke="var(--blue)" stroke-width="11" stroke-dasharray=".55 2.45" opacity=".42"/>
-              <circle cx="320" cy="320" r="262" pathLength="360" stroke="var(--blue)" stroke-width="19" stroke-dasharray=".5 5.5" opacity=".7"/>
-            </g>
-            <g fill="none"><circle cx="320" cy="320" r="246" stroke="var(--blue)" stroke-width="1.6" opacity=".55"/><circle cx="320" cy="320" r="236" stroke="var(--blue)" stroke-width="1" opacity=".28"/></g>
-            <g class="oring or3" fill="none" stroke-linecap="round">
-              <circle cx="320" cy="320" r="222" pathLength="360" stroke="url(#orbG1)" stroke-width="5" stroke-dasharray="98 262" transform="rotate(-44 320 320)"/>
-              <circle cx="320" cy="320" r="222" pathLength="360" stroke="var(--blue2)" stroke-width="5" stroke-dasharray="42 318" transform="rotate(116 320 320)" opacity=".9"/>
-              <circle cx="320" cy="320" r="222" pathLength="360" stroke="#b46bff" stroke-width="4.5" stroke-dasharray="24 336" transform="rotate(166 320 320)" opacity=".9"/>
-              <circle cx="320" cy="320" r="222" pathLength="360" stroke="var(--blue)" stroke-width="10" stroke-dasharray="1 359" transform="rotate(62 320 320)" opacity=".9"/>
-            </g>
-            <circle cx="320" cy="320" r="214" fill="none" stroke="var(--blue)" stroke-width="1.2" opacity=".3"/>
-            <g class="oring or4" fill="none" stroke-linecap="round">
-              <circle cx="320" cy="320" r="196" pathLength="360" stroke="var(--blue)" stroke-width="3.5" stroke-dasharray="52 308" transform="rotate(24 320 320)" opacity=".95"/>
-              <circle cx="320" cy="320" r="196" pathLength="360" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="9 351" transform="rotate(8 320 320)" opacity=".8"/>
-              <circle cx="320" cy="320" r="196" pathLength="360" stroke="var(--blue)" stroke-width="7" stroke-dasharray=".8 3.2" opacity=".35"/>
-            </g>
-            <g fill="none" stroke="var(--blue)" opacity=".6">
-              <circle cx="320" cy="320" r="180" stroke-width="1.2" opacity=".5"/>
-              <path d="M320 138v12M320 490v12M138 320h12M490 320h12" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M320 84v8M320 548v8M84 320h8M548 320h8" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-            </g>
-            <g fill="var(--blue)" opacity=".85"><circle cx="444" cy="196" r="3"/><circle cx="196" cy="444" r="3"/><circle cx="196" cy="196" r="2.2"/><circle cx="444" cy="444" r="2.2"/></g>
-            <g class="oring or5" fill="none" stroke-linecap="round">
-              <circle cx="320" cy="320" r="160" pathLength="360" stroke="url(#orbG2)" stroke-width="4" stroke-dasharray="66 294" transform="rotate(34 320 320)"/>
-              <circle cx="320" cy="320" r="160" pathLength="360" stroke="var(--blue2)" stroke-width="3.5" stroke-dasharray="22 338" transform="rotate(-140 320 320)" opacity=".9"/>
-              <circle cx="320" cy="320" r="160" pathLength="360" stroke="#b46bff" stroke-width="3" stroke-dasharray="12 348" transform="rotate(202 320 320)" opacity=".9"/>
-            </g>
-            <g fill="none">
-              <circle cx="320" cy="320" r="138" stroke="var(--blue)" stroke-width="1.2" opacity=".3"/>
-              <circle cx="320" cy="320" r="126" pathLength="360" stroke="var(--blue)" stroke-width="7" stroke-dasharray=".7 2.55" opacity=".32"/>
-            </g>
-            <circle class="orb-coreglow" cx="320" cy="320" r="116" fill="url(#orbCore)"/>
-            <circle cx="320" cy="320" r="92" fill="none" stroke="var(--blue)" stroke-width="1.6" opacity=".55"/>
-            <g class="oring or6" fill="none" stroke-linecap="round">
-              <circle cx="320" cy="320" r="100" pathLength="360" stroke="url(#orbG1)" stroke-width="5" stroke-dasharray="58 302" transform="rotate(-64 320 320)"/>
-              <circle cx="320" cy="320" r="100" pathLength="360" stroke="var(--blue)" stroke-width="4" stroke-dasharray="26 334" transform="rotate(72 320 320)" opacity=".9"/>
-              <circle cx="320" cy="320" r="86" pathLength="360" stroke="var(--blue)" stroke-width="6" stroke-dasharray=".8 3.2" opacity=".55"/>
-            </g>
-          </svg>
-          <div class="orb-core"><img id="orbBall" src="dragon.jpg" alt=""></div>
-        </div>
-        <div class="orb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
 
@@ -280,7 +208,7 @@
 
 <section id="tablegen" class="page"><div class="panel narrow"><h3>🗂 Create Table</h3><p>Describe the table. Dragon builds it, and you can copy it or download it as Excel / CSV.</p><textarea id="tbPrompt" placeholder="e.g. Weekly study plan for class 10: day, subject, topic, hours"></textarea><div class="actions"><button onclick="tbGenerate()">🗂 Create table</button><button class="ghost" onclick="tbNote()">💾 Save as note</button><button class="ghost" onclick="tbChat()">💬 Edit in chat</button></div><p id="tbMsg"></p><div id="tbOut" class="bubble md tb-out"></div></div></section>
 
-<section id="mathoffline" class="page"><iframe id="mathFrame" title="Maths Solver (Offline)" data-src="maths-offline.html" style="width:100%;height:calc(100vh - 170px);min-height:480px;border:1px solid var(--line);border-radius:16px;background:#0a1226"></iframe></section>
+<section id="mathoffline" class="page"><iframe id="mathFrame" title="Maths Solver (Offline)" data-src="maths-offline.html" style="width:100%;height:calc(100vh - 170px);min-height:480px;border:1px solid var(--line);border-radius:16px;background:var(--surf)"></iframe></section>
 
 <section id="settings" class="page"><div class="settings-grid">
 <div class="panel"><h3>Dragon Settings</h3>
@@ -313,10 +241,87 @@
 <hr><h3>🐉 About</h3><p><b>Dragon AI — Web Edition</b> was created by <b>K. Rupesh Balaji</b> on 24 October 2026.</p><p><small>Version 2.1 · Browser-only · Optimized for low RAM and CPU</small></p></div>
 </div></section>
 </div>
+
+<div class="core-dock" id="coreDock" aria-label="Dragon Core">
+    <div class="orb-bay">
+      <div class="orb-stage" id="orbStage" role="img" aria-label="Dragon holographic core">
+        <span class="orb-corner c1"></span><span class="orb-corner c2"></span><span class="orb-corner c3"></span><span class="orb-corner c4"></span>
+        <span class="orb-tag t1">DRAGON CORE <b>// V2.0</b></span>
+        <span class="orb-tag t2">NEURAL LINK <b>● ONLINE</b></span>
+        <span class="orb-tag t3">STATE <b id="orbMode">IDLE</b></span>
+        <span class="orb-tag t4">LOCAL <b>· SECURE</b></span>
+        <div class="orb-rig">
+          <span class="orb-ripple"></span><span class="orb-ripple r2"></span>
+          <span class="orb-scan"></span>
+          <svg class="orb-svg" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="orbG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".45" stop-color="var(--blue)"/><stop offset="1" stop-color="var(--blue2)"/></linearGradient>
+              <linearGradient id="orbG2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset="1" stop-color="#ffffff" stop-opacity=".85"/></linearGradient>
+              <radialGradient id="orbCore" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--blue)" stop-opacity=".62"/><stop offset=".55" stop-color="var(--blue)" stop-opacity=".2"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="320" cy="320" r="308" fill="none" stroke="var(--blue)" stroke-opacity=".16" stroke-width="1"/>
+            <g stroke="var(--blue)" stroke-width="2" stroke-linecap="round" opacity=".75"><path d="M320 6v14M320 620v14M6 320h14M620 320h14"/></g>
+            <circle class="orb-halo" cx="320" cy="320" r="252" fill="url(#orbCore)" opacity=".8"/>
+            <g class="oring or1" fill="none" stroke-linecap="round">
+              <circle cx="320" cy="320" r="288" pathLength="360" stroke="url(#orbG1)" stroke-width="8" stroke-dasharray="62 298" transform="rotate(-118 320 320)"/>
+              <circle cx="320" cy="320" r="288" pathLength="360" stroke="url(#orbG2)" stroke-width="8" stroke-dasharray="44 316" transform="rotate(8 320 320)"/>
+              <circle cx="320" cy="320" r="288" pathLength="360" stroke="var(--blue)" stroke-width="5" stroke-dasharray="30 330" transform="rotate(88 320 320)" opacity=".9"/>
+              <circle cx="320" cy="320" r="288" pathLength="360" stroke="#ffffff" stroke-width="3" stroke-dasharray="20 340" transform="rotate(-48 320 320)" opacity=".95"/>
+              <circle cx="320" cy="320" r="288" pathLength="360" stroke="var(--blue)" stroke-width="12" stroke-dasharray="1.1 358.9" transform="rotate(160 320 320)" opacity=".95"/>
+              <circle cx="320" cy="320" r="288" pathLength="360" stroke="var(--blue)" stroke-width="10" stroke-dasharray=".8 359.2" transform="rotate(205 320 320)" opacity=".9"/>
+            </g>
+            <g class="oring or2" fill="none">
+              <circle cx="320" cy="320" r="262" pathLength="360" stroke="var(--blue)" stroke-width="11" stroke-dasharray=".55 2.45" opacity=".42"/>
+              <circle cx="320" cy="320" r="262" pathLength="360" stroke="var(--blue)" stroke-width="19" stroke-dasharray=".5 5.5" opacity=".7"/>
+            </g>
+            <g fill="none"><circle cx="320" cy="320" r="246" stroke="var(--blue)" stroke-width="1.6" opacity=".55"/><circle cx="320" cy="320" r="236" stroke="var(--blue)" stroke-width="1" opacity=".28"/></g>
+            <g class="oring or3" fill="none" stroke-linecap="round">
+              <circle cx="320" cy="320" r="222" pathLength="360" stroke="url(#orbG1)" stroke-width="5" stroke-dasharray="98 262" transform="rotate(-44 320 320)"/>
+              <circle cx="320" cy="320" r="222" pathLength="360" stroke="var(--blue2)" stroke-width="5" stroke-dasharray="42 318" transform="rotate(116 320 320)" opacity=".9"/>
+              <circle cx="320" cy="320" r="222" pathLength="360" stroke="#b46bff" stroke-width="4.5" stroke-dasharray="24 336" transform="rotate(166 320 320)" opacity=".9"/>
+              <circle cx="320" cy="320" r="222" pathLength="360" stroke="var(--blue)" stroke-width="10" stroke-dasharray="1 359" transform="rotate(62 320 320)" opacity=".9"/>
+            </g>
+            <circle cx="320" cy="320" r="214" fill="none" stroke="var(--blue)" stroke-width="1.2" opacity=".3"/>
+            <g class="oring or4" fill="none" stroke-linecap="round">
+              <circle cx="320" cy="320" r="196" pathLength="360" stroke="var(--blue)" stroke-width="3.5" stroke-dasharray="52 308" transform="rotate(24 320 320)" opacity=".95"/>
+              <circle cx="320" cy="320" r="196" pathLength="360" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="9 351" transform="rotate(8 320 320)" opacity=".8"/>
+              <circle cx="320" cy="320" r="196" pathLength="360" stroke="var(--blue)" stroke-width="7" stroke-dasharray=".8 3.2" opacity=".35"/>
+            </g>
+            <g fill="none" stroke="var(--blue)" opacity=".6">
+              <circle cx="320" cy="320" r="180" stroke-width="1.2" opacity=".5"/>
+              <path d="M320 138v12M320 490v12M138 320h12M490 320h12" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M320 84v8M320 548v8M84 320h8M548 320h8" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+            </g>
+            <g fill="var(--blue)" opacity=".85"><circle cx="444" cy="196" r="3"/><circle cx="196" cy="444" r="3"/><circle cx="196" cy="196" r="2.2"/><circle cx="444" cy="444" r="2.2"/></g>
+            <g class="oring or5" fill="none" stroke-linecap="round">
+              <circle cx="320" cy="320" r="160" pathLength="360" stroke="url(#orbG2)" stroke-width="4" stroke-dasharray="66 294" transform="rotate(34 320 320)"/>
+              <circle cx="320" cy="320" r="160" pathLength="360" stroke="var(--blue2)" stroke-width="3.5" stroke-dasharray="22 338" transform="rotate(-140 320 320)" opacity=".9"/>
+              <circle cx="320" cy="320" r="160" pathLength="360" stroke="#b46bff" stroke-width="3" stroke-dasharray="12 348" transform="rotate(202 320 320)" opacity=".9"/>
+            </g>
+            <g fill="none">
+              <circle cx="320" cy="320" r="138" stroke="var(--blue)" stroke-width="1.2" opacity=".3"/>
+              <circle cx="320" cy="320" r="126" pathLength="360" stroke="var(--blue)" stroke-width="7" stroke-dasharray=".7 2.55" opacity=".32"/>
+            </g>
+            <circle class="orb-coreglow" cx="320" cy="320" r="116" fill="url(#orbCore)"/>
+            <circle cx="320" cy="320" r="92" fill="none" stroke="var(--blue)" stroke-width="1.6" opacity=".55"/>
+            <g class="oring or6" fill="none" stroke-linecap="round">
+              <circle cx="320" cy="320" r="100" pathLength="360" stroke="url(#orbG1)" stroke-width="5" stroke-dasharray="58 302" transform="rotate(-64 320 320)"/>
+              <circle cx="320" cy="320" r="100" pathLength="360" stroke="var(--blue)" stroke-width="4" stroke-dasharray="26 334" transform="rotate(72 320 320)" opacity=".9"/>
+              <circle cx="320" cy="320" r="86" pathLength="360" stroke="var(--blue)" stroke-width="6" stroke-dasharray=".8 3.2" opacity=".55"/>
+            </g>
+          </svg>
+          <div class="orb-core"><img id="orbBall" src="dragon.jpg" alt=""></div>
+        </div>
+        <div class="orb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  <div class="dock-cap"><span class="dock-live"></span><div><b id="dockTitle">Dragon Core</b><small id="dockSub">Online · ready for your command</small></div></div>
+</div>
+</div>
 </main></div>
 
 <!-- Dragon ball quick chat: the in-browser replacement for the OS floating ball -->
-<div id="quickFab" class="quick-fab" title="Dragon Ball Quick Chat (Ctrl+Shift+D)"></div>
+<div id="quickFab" class="quick-fab" title="Dragon Ball Quick Chat — drag to move anywhere, click to open (Ctrl+Shift+D)"></div>
 <div id="quickPanel" class="quick-panel" aria-label="Quick chat">
   <div class="quick-head"><b>🐉 Dragon Quick Chat</b><span><button class="mini ghost" onclick="openMini()" title="Open the small Dragon Mini chat window">🔵 Mini</button><button class="mini ghost" onclick="go('chat');toggleQuickChat(false)" title="Open full chat">⤢ Full</button><button class="mini ghost" onclick="toggleQuickChat(false)" title="Close">✕</button></span></div>
   <div id="quickMessages" class="quick-messages"></div>

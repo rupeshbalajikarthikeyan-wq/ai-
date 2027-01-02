@@ -31,7 +31,8 @@ function apply(){
    '--bubble':mix(t,'#ffffff',.72),'--ububble':mix(accent,'#ffffff',.72),'--line':mix(t,'#000000',.12),'--line2':mix(t,'#000000',.2),
    '--text':'#12263a','--muted':'#566b82','--navtext':'#34495f','--navactive':mix(accent,'#ffffff',.84),'--ghost':'#ffffff',
    '--ghosttext':mix(accent,'#000000',.4),'--head':mix(accent,'#000000',.45),
-   '--hero':`linear-gradient(135deg,rgba(255,255,255,.92),${rgba(mix(accent,'#ffffff',.82),.92)})`,'--dash':'rgba(255,255,255,.75)'};
+   '--hero':`linear-gradient(135deg,rgba(255,255,255,.92),${rgba(mix(accent,'#ffffff',.82),.92)})`,'--dash':'rgba(255,255,255,.75)',
+   '--orb1':mix(accent,'#000000',.52),'--orb2':mix(accent,'#000000',.7),'--orb3':mix(accent,'#000000',.83),'--orb4':mix(accent,'#000000',.9),'--bg-deep':mix(t,'#ffffff',.35)};
  }else{
   const base=cb?mix(cb,'#000000',.55):T.base;
   const bg=cb?`radial-gradient(circle at 72% 5%,${mix(cb,'#ffffff',.08)} 0,${mix(cb,'#000000',.2)} 35%,${mix(cb,'#000000',.75)} 80%)`:T.bg;
@@ -40,7 +41,8 @@ function apply(){
    '--line':mix(base,'#ffffff',.14),'--line2':mix(base,'#ffffff',.2),'--text':'#edf7ff','--muted':mix(base,'#ffffff',.62),
    '--navtext':mix(base,'#ffffff',.7),'--navactive':mix(base,accent,.14),'--ghost':mix(base,'#000000',.25),
    '--ghosttext':mix(accent,'#ffffff',.6),'--head':mix(accent,'#ffffff',.6),
-   '--hero':`linear-gradient(135deg,${rgba(mix(base,'#ffffff',.05),.95)},${rgba(mix(base,'#000000',.3),.92)})`,'--dash':rgba(mix(base,accent,.1),.78)};
+   '--hero':`linear-gradient(135deg,${rgba(mix(base,'#ffffff',.05),.95)},${rgba(mix(base,'#000000',.3),.92)})`,'--dash':rgba(mix(base,accent,.1),.78),
+   '--orb1':mix(base,accent,.22),'--orb2':mix(base,'#000000',.12),'--orb3':mix(base,'#000000',.45),'--orb4':mix(base,'#000000',.72),'--bg-deep':mix(base,'#000000',.72)};
  }
  v['--blue']=accent;v['--blue2']=mix(accent,'#000000',.32);v['--glow']=rgba(accent,.25);
  v['--blue08']=rgba(accent,.08);v['--blue15']=rgba(accent,.15);v['--blue25']=rgba(accent,.25);v['--blue45']=rgba(accent,.45);v['--blue70']=rgba(accent,.7);v['--blue90']=rgba(accent,.9);

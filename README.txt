@@ -23,7 +23,9 @@ QUICK START
    Free Pollinations image generation works without any key.
 3. Press Ctrl / Cmd + K to jump to any page, or Ctrl+Shift+D for the
    Dragon Ball Quick Chat drawer (with the original faceted dragon-ball
-   icon). The 🔵 Mini button opens the small Dragon Mini chat window.
+   icon). Drag the round dragon-ball button to move it anywhere on the
+   screen (its position is remembered); click it to open Quick Chat.
+   The 🔵 Mini button opens the small Dragon Mini chat window.
 4. Settings > Performance & Storage: trim old chats/images or back up
    and restore all your Dragon data as one JSON file.
 5. The entry video plays first, then App Lock asks for a password
@@ -54,22 +56,33 @@ RAM & CPU:
   * Object URLs are revoked after use; chat history, learning data and
     image galleries have strict storage caps to stop RAM/storage growth.
 
-INTERFACE v4 — "DRAGON HUD" (redesigned):
-  * New sci-fi HUD look: dark navy glass panels, glowing cyan accents,
-    thin corner brackets, icon-only left nav rail (expands on hover /
-    focus with labels), sticky top status strip with the live Dragon
-    Core status, activity state pill (IDLE / LISTENING / THINKING /
-    SPEAKING) and clock.
-  * Home hero has a holographic "Dragon Core" orb — concentric rotating
-    segmented rings, tick rings, sweep scan and the original dragon ball
-    in the centre — above a Command Deck (ask box + suggestion chips).
+INTERFACE v5 — "DRAGON HUD" (redesigned):
+  * New sci-fi HUD look: dark glass panels in your theme colour, glowing
+    accent highlights, thin corner brackets, icon-only left nav rail
+    (expands on hover / focus with labels), sticky top status strip with
+    the live Dragon Core status, activity state pill (IDLE / LISTENING /
+    THINKING / SPEAKING) and clock.
+  * The holographic "Dragon Core" orb — concentric rotating segmented
+    rings, tick rings, sweep scan and the original dragon ball in the
+    centre — now lives in a Core Dock that is visible on EVERY page:
+    a column on the right on desktop (with a live caption: ready /
+    listening / processing / speaking) and a band at the top on tablets
+    and phones. The Home hero has a Command Deck (ask box + chips).
   * The orb reacts to you: it pulses and ripples when you send a
     question, type, use voice or switch pages; rings speed up while
-    Dragon is thinking; it vibrates with an equaliser while Dragon
-    speaks / answers. The mini orb in the top bar and the Quick Chat
-    ball react too (all pages, not only Home).
-  * Light and custom themes still work (colours follow your accent);
-    the orb stage stays dark so the hologram stays readable.
+    Dragon is thinking; while Dragon speaks it vibrates, sends out
+    sound-wave ripples, lights its equaliser and glows brighter.
+  * Dragon Chat fills all the space beside the Core Dock, with the
+    composer always in view (desktop, tablet and phone).
+  * The floating dragon-ball Quick Chat button can be dragged anywhere
+    on screen (mouse or touch); Dragon remembers where you put it and
+    keeps it inside the window. Click it to open Quick Chat next to the
+    ball. The mini orb in the top bar reacts too.
+  * One colour everywhere: the page background, scroll area, orb stage,
+    splash screen, lock screen, 3D widgets and chat widgets all follow
+    the selected theme + accent colour, so a green/forest (or any)
+    theme no longer clashes with a blue orb or blue background.
+  * Light and custom themes still work (colours follow your accent).
   * All animations are lightweight CSS transforms, pause automatically
     while the tab is hidden and are switched off for reduced-motion.
   * Lock screen, splash screen and command palette (Ctrl+K) restyled to
