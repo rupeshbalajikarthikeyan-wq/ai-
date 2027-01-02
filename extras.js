@@ -2,10 +2,11 @@
 (function(){
 const $$=id=>document.getElementById(id);let rec=null;
 const say=t=>{try{typeof toast==='function'?toast(t):alert(t)}catch(e){}};
-const btn=on=>{const b=$$('voiceBtn');if(b)b.textContent=on?'🔴':'🎙'};
+const fire=(type,d)=>{try{window.dispatchEvent(new CustomEvent('dragon-voice',{detail:Object.assign({type},d||{})}))}catch(e){}};
+const btn=on=>{const b=$$('voiceBtn');if(b)b.textContent=on?'🔴':'🎙';fire(on?'listen-start':'listen-end')};
 const MICBLOCK='The microphone is blocked. Click the microphone/lock icon in the address bar or window and allow it, and in Windows turn on Settings > Privacy & security > Microphone (and "Let desktop apps access your microphone").';
 async function isBrave(){try{return !!(navigator.brave&&await navigator.brave.isBrave())}catch(e){return false}}
-function send(t){t=String(t||'').trim();if(!t){say('I did not catch that. Please try again.');return}const i=$$('chatInput');if(i)i.value=t;if(typeof sendChat==='function')sendChat()}
+function send(t){t=String(t||'').trim();if(!t){say('I did not catch that. Please try again.');return}fire('listen-word',{text:t});const i=$$('chatInput');if(i)i.value=t;if(typeof sendChat==='function')sendChat()}
 function viaBrowser(onFail){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return onFail('unsupported');
  const r=new SR();r.lang='en-IN';r.interimResults=false;r.maxAlternatives=1;let failed=false;
@@ -258,12 +259,12 @@ const fmt=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 let ac=null,ringTimer=null;
 function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.25)}catch(e){}}
-function stopAlarm(){clearInterval(ringTimer);ringTimer=null;const a=$$('alarmBox');if(a)a.remove();window.speechSynthesis&&speechSynthesis.cancel()}
+function stopAlarm(){clearInterval(ringTimer);ringTimer=null;const a=$$('alarmBox');if(a)a.remove();if(window.DragonVoice)DragonVoice.stop();else window.speechSynthesis&&speechSynthesis.cancel()}
 window.dragonStopAlarm=stopAlarm;
 function ring(label){stopAlarm();let n=0;ringTimer=setInterval(()=>{beep();if(++n>24)stopAlarm()},600);
  const a=document.createElement('div');a.id='alarmBox';a.innerHTML=`<div class="alarm-in"><div class="alarm-ic">⏰</div><h3>Time is up!</h3><p>${E(label)}</p><button onclick="dragonStopAlarm()">Stop</button></div>`;document.body.appendChild(a);
  try{if('Notification'in window&&Notification.permission==='granted')new Notification('Dragon AI timer',{body:label+' finished'})}catch(e){}
- try{if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance('Time is up. '+label);u.lang='en-IN';speechSynthesis.speak(u)}}catch(e){}}
+ try{if(typeof speakDragon==='function')speakDragon('Time is up. '+label);else if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance('Time is up. '+label);u.lang='en-IN';speechSynthesis.speak(u)}}catch(e){}}
 function askNotify(){try{if('Notification'in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
 window.dragonTimers={
  add(a){const sec=Math.round((Number(a.minutes)||0)*60+(Number(a.seconds)||0));if(!(sec>=1&&sec<=86400))return{success:false,error:'Give a time between 1 second and 24 hours'};

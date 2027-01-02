@@ -65,13 +65,14 @@ INTERFACE v5 — "DRAGON HUD" (redesigned):
   * The holographic "Dragon Core" orb — concentric rotating segmented
     rings, tick rings, sweep scan and the original dragon ball in the
     centre — now lives in a Core Dock that is visible on EVERY page:
-    a column on the right on desktop (with a live caption: ready /
-    listening / processing / speaking) and a band at the top on tablets
-    and phones. The Home hero has a Command Deck (ask box + chips).
+    centred in the middle of the canvas on desktop (with the workspace
+    on the right and a live caption: ready / listening / processing /
+    speaking) and a band at the top on tablets and phones. The Home hero has a Command Deck (ask box + chips).
   * The orb reacts to you: it pulses and ripples when you send a
     question, type, use voice or switch pages; rings speed up while
-    Dragon is thinking; while Dragon speaks it vibrates, sends out
-    sound-wave ripples, lights its equaliser and glows brighter.
+    Dragon is thinking; while Dragon speaks it sends out gentle
+    sound-wave ripples, lifts its equaliser with each spoken word and
+    glows brighter (no shaking).
   * Dragon Chat fills all the space beside the Core Dock, with the
     composer always in view (desktop, tablet and phone).
   * The floating dragon-ball Quick Chat button can be dragged anywhere
@@ -95,6 +96,36 @@ FEATURES KEPT & POLISHED:
     3D Studio with exports, image generation, web search and themes.
   * Cleaner home overview with quick-start hint, command palette,
     Quick Chat, storage meter, backup/restore, and lighter startup splash.
+
+========================================================================
+INTERFACE v6 — BIGGER SPHERE, VOICE IN SYNC:
+  * The Dragon Core orb is much bigger on every screen and sits in the
+    middle of the canvas on desktop, with the workspace and Dragon Chat
+    on the right side (about half the screen height, up to 600 px). On
+    tablets and phones it is a wide sphere above the chat. The live
+    caption under (or beside) the sphere shows what Dragon is saying
+    while it speaks, so the sphere itself reads as the one telling the
+    answer.
+  * Voice and visuals are now truly in sync. A new voice engine
+    (voice.js) reports the real speech events from the browser and the
+    HUD follows them: LISTENING while the mic is live, THINKING while
+    the request is running, SPEAKING only while the voice is really
+    sounding, and IDLE the moment the last word ends. The equaliser
+    bars, core glow and spoken caption move word-by-word with the
+    voice (with a paced fallback for voices that report no word
+    timings). No more guessing with fixed timers.
+  * Shaking removed: no vibrating sphere, icon or quick ball any more —
+    only a soft, slow breathing pulse while Dragon speaks.
+  * The draggable quick-chat ball now starts at the bottom-left on
+    desktop so it never covers the chat composer (still drags anywhere).
+  * Read-aloud is far more reliable on laptops: voices are waited for
+    and loaded late, long replies are split into short pieces, a
+    failed or silent start retries automatically without a named voice,
+    the speech engine is unlocked on the first click / key press, the
+    "stuck paused" browser bug is cleared, and a missing "end" event is
+    recovered after a short silence. Turning the speaker button on
+    confirms aloud ("Voice replies are on."); turning it off stops the
+    voice at once. Alarms also use the same engine.
 
 ========================================================================
 PRIVACY
